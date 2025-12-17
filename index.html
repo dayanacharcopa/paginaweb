@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Perfil Personal</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Quicksand:wght@400;600&display=swap');
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: linear-gradient(180deg, #fde2e4, #fadadd);
+  font-family: 'Quicksand', sans-serif;
+  color: #444;
+}
+
+/* CONTENEDOR SUPERIOR */
+.wrapper {
+  display: flex;
+  justify-content: center;
+  padding-top: 40px;
+}
+
+.card {
+  width: 820px;
+  max-width: 95%;
+  background: #ffffff;
+  border-radius: 35px;
+  padding: 60px;
+  box-shadow: 0 30px 80px rgba(0,0,0,.15);
+  position: relative;
+}
+
+/* DETALLE DECORATIVO */
+.card::before {
+  content: "";
+  position: absolute;
+  top: -40px;
+  right: -40px;
+  width: 160px;
+  height: 160px;
+  background: #f8cdda;
+  border-radius: 50%;
+  opacity: .6;
+}
+
+/* PASOS */
+.step {
+  display: none;
+  animation: fade .5s ease;
+}
+
+.step.active {
+  display: block;
+}
+
+@keyframes fade {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+h1 {
+  font-size: 34px;
+  font-weight: 600;
+  margin-bottom: 30px;
+  color: #b56576;
+}
+
+input, select {
+  width: 60%;
+  padding: 14px;
+  font-size: 16px;
+  border-radius: 20px;
+  border: 1px solid #f3c4cf;
+  outline: none;
+  text-align: center;
+}
+
+button {
+  margin-top: 35px;
+  padding: 12px 40px;
+  border-radius: 25px;
+  border: none;
+  background: linear-gradient(120deg, #ffafcc, #ffc8dd);
+  color: #5a2a3c;
+  font-size: 13px;
+  letter-spacing: 2px;
+  cursor: pointer;
+}
+
+/* RESULTADO FINAL */
+.result {
+  text-align: center;
+}
+
+.icon {
+  font-size: 90px;
+  margin-bottom: 20px;
+  color: #b56576;
+}
+
+.result p {
+  font-size: 17px;
+  line-height: 1.8;
+  margin-top: 20px;
+}
+
+.back {
+  margin-top: 40px;
+  background: transparent;
+  border: 1px solid #b56576;
+  color: #b56576;
+}
+</style>
+</head>
+
+<body>
+
+<div class="wrapper">
+  <div class="card">
+
+    <div class="step active">
+      <h1>¿Cuál es tu nombre completo?</h1>
+      <input id="nombre">
+      <button onclick="next()">SIGUIENTE</button>
+    </div>
+
+    <div class="step">
+      <h1>Fecha de nacimiento</h1>
+      <input type="date" id="fecha">
+      <button onclick="next()">SIGUIENTE</button>
+    </div>
+
+    <div class="step">
+      <h1>Sexo</h1>
+      <select id="sexo">
+        <option value="femenino">Femenino</option>
+        <option value="masculino">Masculino</option>
+      </select>
+      <button onclick="next()">SIGUIENTE</button>
+    </div>
+
+    <div class="step">
+      <h1>Tipo de sangre</h1>
+      <input id="sangre">
+      <button onclick="next()">SIGUIENTE</button>
+    </div>
+
+    <div class="step">
+      <h1>Altura en pulgadas</h1>
+      <input type="number" id="altura">
+      <button onclick="next()">SIGUIENTE</button>
+    </div>
+
+    <div class="step">
+      <h1>Peso en kilogramos</h1>
+      <input type="number" id="peso">
+      <button onclick="final()">FINALIZAR</button>
+    </div>
+
+    <div class="step result">
+      <div class="icon" id="icono"></div>
+      <p id="mensaje"></p>
+      <button class="back" onclick="location.reload()">VOLVER</button>
+    </div>
+
+  </div>
+</div>
+
+<script>
+let step = 0;
+const steps = document.querySelectorAll(".step");
+
+function next() {
+  steps[step].classList.remove("active");
+  step++;
+  steps[step].classList.add("active");
+}
+
+function final() {
+  const nombre = document.getElementById("nombre").value;
+  const fecha = new Date(document.getElementById("fecha").value);
+  const hoy = new Date();
+
+  let edad = hoy.getFullYear() - fecha.getFullYear();
+  if (
+    hoy.getMonth() < fecha.getMonth() ||
+    (hoy.getMonth() === fecha.getMonth() && hoy.getDate() < fecha.getDate())
+  ) edad--;
+
+  const sexo = document.getElementById("sexo").value;
+  const sangre = document.getElementById("sangre").value;
+  const alturaCm = (document.getElementById("altura").value * 2.54).toFixed(1);
+  const pesoLb = (document.getElementById("peso").value * 2.20462).toFixed(1);
+
+  document.getElementById("icono").innerText =
+    sexo === "femenino" ? "♀" : "♂";
+
+  document.getElementById("mensaje").innerText =
+    `Hola ${nombre}, es un placer conocerte. 
+    Según la información ingresada, tienes ${edad} años de edad, 
+    tu sexo es ${sexo}, tu tipo de sangre es ${sangre}. 
+    Tu altura equivale a ${alturaCm} centímetros y tu peso corresponde 
+    aproximadamente a ${pesoLb} libras. 
+    Gracias por compartir tus datos personales.`;
+
+  next();
+}
+</script>
+
+</body>
+</html>
